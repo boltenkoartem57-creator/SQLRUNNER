@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #020810;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+#menu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+#menu.hidden {
+    display: none;
+}
+
+#menuBg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#menuInner {
+    position: relative;
+    z-index: 1;
+    width: min(660px, 94vw);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 48px 0 48px;
+}
+
+#menuTop {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-bottom: 1px solid rgba(100,180,255,0.18);
+    padding-bottom: 28px;
+}
+
+#menuTitle {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: clamp(52px, 10vw, 84px);
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    text-shadow:
+        0 0 20px rgba(80,160,255,1),
+        0 0 40px rgba(80,160,255,0.6),
+        0 0 80px rgba(80,160,255,0.3);
+    line-height: 1;
+}
+
+#menuTitle span {
+    color: #55aaff;
+    text-shadow:
+        0 0 20px rgba(60,140,255,1),
+        0 0 50px rgba(60,140,255,0.7),
+        0 0 100px rgba(60,140,255,0.4);
+}
+
+#menuSub {
+    font-size: 13px;
+    color: rgba(140,200,255,0.55);
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+}
+
+#menuLevels {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-level-btn {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(8,22,50,0.75);
+    border: 1px solid rgba(100,180,255,0.18);
+    border-radius: 10px;
+    padding: 16px 22px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    font-family: inherit;
+    width: 100%;
+}
+
+.menu-level-btn:hover {
+    background: rgba(16,44,100,0.85);
+    border-color: rgba(100,180,255,0.55);
+    transform: translateX(5px);
+}
+
+.menu-level-btn:active {
+    transform: translateX(2px);
+}
+
+.lvl-num {
+    font-size: 22px;
+    color: #55aaff;
+    min-width: 28px;
+    text-shadow: 0 0 14px rgba(80,160,255,0.8);
+    flex-shrink: 0;
+}
+
+.lvl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lvl-info strong {
+    font-size: 14px;
+    color: #dff2ff;
+    letter-spacing: 0.04em;
+    font-weight: normal;
+}
+
+.lvl-info em {
+    font-size: 12px;
+    color: rgba(140,200,255,0.48);
+    font-style: normal;
+}
+
+#menuFooter {
+    font-size: 11px;
+    color: rgba(100,160,220,0.3);
+    text-align: center;
+    letter-spacing: 0.05em;
+    padding-top: 8px;
+    border-top: 1px solid rgba(100,180,255,0.07);
+    line-height: 1.7;
+}
+
+#sqlDialog {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2,8,20,0.88);
+    backdrop-filter: blur(4px);
+}
+
+#sqlDialog.hidden {
+    display: none;
+}
+
+#sqlDialogBox {
+    width: min(600px, 92vw);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(8,20,48,0.97);
+    border: 1px solid rgba(100,180,255,0.3);
+    border-radius: 14px;
+    padding: 36px 36px 28px;
+    box-shadow: 0 0 60px rgba(60,120,255,0.15), 0 0 120px rgba(60,120,255,0.06);
+}
+
+#sqlDialogTitle {
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 20px rgba(80,160,255,0.8);
+}
+
+#sqlDialogSub {
+    font-size: 12px;
+    color: rgba(140,200,255,0.5);
+    line-height: 1.7;
+}
+
+#sqlPrompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(4,12,30,0.9);
+    border: 1px solid rgba(100,180,255,0.35);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+#sqlCaret {
+    color: #55aaff;
+    font-size: 18px;
+    text-shadow: 0 0 10px rgba(80,160,255,0.9);
+    flex-shrink: 0;
+}
+
+#sqlInput {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #dff2ff;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 16px;
+    width: 100%;
+    caret-color: #55aaff;
+    letter-spacing: 0.04em;
+}
+
+#sqlInput::placeholder {
+    color: rgba(100,160,220,0.28);
+}
+
+#sqlDialogBtns {
+    display: flex;
+    gap: 12px;
+}
+
+.sql-btn-go {
+    flex: 1;
+    padding: 13px;
+    background: rgba(20,60,140,0.7);
+    border: 1px solid rgba(100,180,255,0.6);
+    border-radius: 8px;
+    color: #dff2ff;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.sql-btn-go:hover {
+    background: rgba(30,80,180,0.85);
+    border-color: rgba(100,180,255,0.9);
+}
+
+.sql-btn-cancel {
+    padding: 13px 24px;
+    background: transparent;
+    border: 1px solid rgba(100,180,255,0.18);
+    border-radius: 8px;
+    color: rgba(140,200,255,0.45);
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.sql-btn-cancel:hover {
+    border-color: rgba(100,180,255,0.4);
+    color: rgba(140,200,255,0.7);
+}
+
+#sqlDialogHint {
+    font-size: 11px;
+    color: rgba(100,160,220,0.28);
+    letter-spacing: 0.03em;
+}

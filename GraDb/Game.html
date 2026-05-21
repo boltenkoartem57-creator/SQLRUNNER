@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="menu">
+    <canvas id="menuBg"></canvas>
+    <div id="menuInner">
+      <div id="menuTop">
+        <div id="menuTitle">SQL<span>RUNNER</span></div>
+        <div id="menuSub">Naucz sie podstaw SQL budujac zapytania krok po kroku</div>
+      </div>
+      <div id="menuLevels"></div>
+      <div id="menuFooter">Kliknij bloki ze slowami w odpowiedniej kolejnosci aby zbudowac zapytanie</div>
+    </div>
+  </div>
+
+  <div id="sqlDialog" class="hidden">
+    <div id="sqlDialogBox">
+      <div id="sqlDialogTitle">WLASNY POZIOM</div>
+      <div id="sqlDialogSub">Wpisz zapytanie SQL. Oddziel kazde slowo spacją.</div>
+      <div id="sqlPrompt">
+        <span id="sqlCaret">&gt;</span>
+        <input id="sqlInput" type="text" spellcheck="false" autocomplete="off"
+               placeholder="SELECT * FROM users WHERE id = 1"
+               onkeydown="if(event.key==='Enter') startCustomLevel(); if(event.key==='Escape') hideCustomSQLDialog();" />
+      </div>
+      <div id="sqlDialogBtns">
+        <button class="sql-btn-go" onclick="startCustomLevel()">URUCHOM</button>
+        <button class="sql-btn-cancel" onclick="hideCustomSQLDialog()">ANULUJ</button>
+      </div>
+      <div id="sqlDialogHint">Przyklad: SELECT name FROM users WHERE id = 1</div>
+    </div>
+  </div>
+
+  <script src="animations.js" defer></script>
+  <script>
+    const mbg = document.getElementById("menuBg");
+    const mctx = mbg.getContext("2d");
+    let mt = 0;
+
+    function resizeMbg() {
+      mbg.width = window.innerWidth;
+      mbg.height = window.innerHeight;
+    }
+    resizeMbg();
+    window.addEventListener("resize", resizeMbg);
+
+    function drawMenuBg(ts) {
+      mt = ts * 0.0004;
+      const w = mbg.width, h = mbg.height;
+      mctx.clearRect(0, 0, w, h);
+
+      const grad = mctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#020810");
+      grad.addColorStop(0.5, "#041026");
+      grad.addColorStop(1, "#020810");
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, w, h);
+
+      const cols = 24, rows = 14;
+      const cw = w / cols, ch = h / rows;
+
+      mctx.lineWidth = 0.5;
+      for (let x = 0; x <= cols; x++) {
+        const alpha = 0.04 + 0.04 * Math.sin(mt * 1.2 + x * 0.4);
+        mctx.strokeStyle = `rgba(80,160,255,${alpha})`;
+        mctx.beginPath();
+        mctx.moveTo(x * cw, 0);
+        mctx.lineTo(x * cw, h);
+        mctx.stroke();
+      }
+      for (let y = 0; y <= rows; y++) {
+        const alpha = 0.04 + 0.04 * Math.sin(mt * 1.5 + y * 0.5);
+        mctx.strokeStyle = `rgba(80,160,255,${alpha})`;
+        mctx.beginPath();
+        mctx.moveTo(0, y * ch);
+        mctx.lineTo(w, y * ch);
+        mctx.stroke();
+      }
+
+      const particles = [
+        [0.15, 0.25], [0.4, 0.6], [0.7, 0.3], [0.85, 0.7], [0.55, 0.15],
+        [0.25, 0.8], [0.9, 0.45], [0.05, 0.55], [0.65, 0.85], [0.35, 0.4]
+      ];
+      particles.forEach(([px, py], i) => {
+        const x = (px * w + Math.sin(mt + i) * 30) % w;
+        const y = (py * h + Math.cos(mt * 0.8 + i) * 20) % h;
+        const r = mctx.createRadialGradient(x, y, 0, x, y, 60);
+        r.addColorStop(0, "rgba(80,160,255,0.06)");
+        r.addColorStop(1, "rgba(80,160,255,0)");
+        mctx.fillStyle = r;
+        mctx.beginPath();
+        mctx.arc(x, y, 60, 0, Math.PI * 2);
+        mctx.fill();
+      });
+
+      requestAnimationFrame(drawMenuBg);
+    }
+    requestAnimationFrame(drawMenuBg);
+  </script>
+</body>
+</html>
